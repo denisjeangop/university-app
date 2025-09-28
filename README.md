@@ -1,20 +1,29 @@
-# University App - Monolithic to Microservices Migration
+# University App - Microservices Architecture Migration
 
 Este repositorio demuestra la evolución de una aplicación universitaria desde una arquitectura monolítica hacia microservicios.
 
-## 📁 Estructura del Repositorio
+## 📁 Estructura del Proyecto
 
-### 🌿 Rama `main`
-Contiene la **aplicación monolítica original**:
-- `university-monolithic-app/` - Aplicación Spring Boot monolítica completa
+### Rama `main` - Aplicación Monolítica
+```
+university-monolithic-app/
+├── src/main/java/com/djg/
+│   ├── entity/          # Student, Address entities
+│   ├── repository/      # JPA repositories
+│   ├── service/         # Business logic
+│   └── controller/      # REST endpoints
+└── application.properties
+```
 
-### 🌿 Rama `feature/microservices-migration`
-Contiene la **arquitectura de microservicios**:
-- `eureka-server/` - Servidor de descubrimiento de servicios
-- `api-gateway/` - Gateway de API para enrutamiento
-- `student-service/` - Microservicio para gestión de estudiantes
-- `address-service/` - Microservicio para gestión de direcciones
-- `docker-compose-zipkin.yml` - Infraestructura de tracing distribuido
+### Rama `feature/microservices-architecture` - Microservicios
+```
+├── eureka-server/           # Service Discovery (Puerto 8761)
+├── api-gateway/            # API Gateway (Puerto 9090)
+├── student-service/        # Gestión de estudiantes (Puerto 8081)
+├── address-service/        # Gestión de direcciones (Puerto 8082/8083)
+├── docker-compose-zipkin.yml # Distributed Tracing
+└── start-zipkin.bat        # Script para Zipkin
+```
 
 ## 🚀 Tecnologías Utilizadas
 
